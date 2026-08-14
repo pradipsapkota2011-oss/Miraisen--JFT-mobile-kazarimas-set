@@ -723,3 +723,99 @@ img{
     padding:9px !important;
   }
 }
+
+/* =========================================================
+   FINAL MOBILE FIX — vertical text options + clear timer
+   Added 2026-08-14
+   ========================================================= */
+@media (max-width: 900px) {
+
+  /* TEXT OPTIONS: always one option per row */
+  #optionContainer:not(.imageOptions) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  #optionContainer:not(.imageOptions) .option {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 0 10px 0 !important;
+    padding: 12px 16px !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+
+  /* Make the timer readable on phones/tablets */
+  .top {
+    height: 74px !important;
+    min-height: 74px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    grid-template-areas:
+      "qinfo finish"
+      "timer finish" !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    row-gap: 1px !important;
+    padding: 6px 8px !important;
+  }
+
+  #questionInfo {
+    grid-area: qinfo !important;
+    min-width: 0 !important;
+  }
+
+  .timer {
+    grid-area: timer !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #fff !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+
+  #time {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    margin-left: 4px !important;
+  }
+
+  .finish {
+    grid-area: finish !important;
+    align-self: center !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #optionContainer:not(.imageOptions) .option {
+    font-size: 16px !important;
+    min-height: 48px !important;
+  }
+
+  .timer {
+    font-size: 10px !important;
+  }
+
+  #time {
+    font-size: 14px !important;
+  }
+}
+
